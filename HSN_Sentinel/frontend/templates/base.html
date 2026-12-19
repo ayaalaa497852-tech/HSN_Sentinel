@@ -1,0 +1,80 @@
+<!doctype html>
+{%- set nav = [('home','Home','/'), ('dashboard','Dashboard','/dashboard'), ('analyze','Analyze','/analyze'), ('live','Live Monitor','/live')] -%}
+{%- set more = [('network','Network','/network'), ('threats','Threats','/threats'), ('investigations','Investigations','/investigations'), ('response','Response','/response'), ('reports','Reports','/reports')] -%}
+{%- set qs = ('?' ~ request.query_string.decode()) if request.query_string else '' -%}
+<html lang="en" data-bs-theme="dark">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>{% block title %}Dashboard{% endblock %} | HSN Sentinel</title>
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Cpath fill='%23ff2d46' d='M16 2 28 7v9c0 8-6 12-12 14C10 28 4 24 4 16V7z'/%3E%3C/svg%3E">
+  <link rel="stylesheet" href="{{ url_for('static', filename='vendor/bootstrap.min.css') }}">
+  <link rel="stylesheet" href="{{ url_for('static', filename='css/sentinel.css') }}">
+</head>
+<body class="page-{{ page }}">
+<header class="hsn-nav no-print">
+  <a class="brand" href="/"><svg viewBox="0 0 32 32" aria-hidden="true"><path d="M16 2 28 7v9c0 8-6 12-12 14C10 28 4 24 4 16V7z"/><circle cx="16" cy="15" r="4"/></svg><span>HSN <b>Sentinel</b></span></a>
+  <button class="burger" type="button" aria-label="Menu" onclick="document.body.classList.toggle('nav-open')"><i></i><i></i><i></i></button>
+  <nav aria-label="Main">
+    {% for key, label, url in nav %}<a href="{{ url }}{{ qs if key == 'dashboard' else '' }}"{% if page == key %} class="active" aria-current="page"{% endif %}>{{ label }}</a>{% endfor %}
+    <div class="dropdown">
+      <button class="dropdown-toggle{% if page in ['network','threats','investigations','response','reports'] %} active{% endif %}" data-bs-toggle="dropdown" type="button">Explore</button>
+      <ul class="dropdown-menu">{% for key, label, url in more %}<li><a class="dropdown-item{% if page == key %} active{% endif %}" href="{{ url }}{{ qs }}">{{ label }}</a></li>{% endfor %}</ul>
+    </div>
+  </nav>
+  <a class="btn-hsn cta" href="/analyze">Scan a file &rarr;</a>
+</header>
+
+{% block body %}
+<main class="sn-content">
+  <div class="page-head">
+    <div class="me-auto">
+      <h1>{% block heading %}{% endblock %}</h1>
+      <div class="sub">Run <span class="mono" id="runId">-</span> &middot; <span id="lastUpdated">Loading&hellip;</span></div>
+    </div>
+    <select id="runPick" class="form-select form-select-sm no-print" aria-label="Choose a run"></select>
+    <span id="srcPill" class="src-pill src-wait">LOADING</span>
+    <button id="refreshBtn" class="btn btn-sm btn-ghost no-print" type="button">Refresh</button>
+  </div>
+  <div id="mockBanner" class="mock-banner d-none" role="status"></div>
+  <div id="loadError" class="alert alert-danger d-none" role="alert"></div>
+  {{ self.content() }}
+</main>
+{% endblock %}
+{% if false %}{% block content %}{% endblock %}{% endif %}
+
+<footer class="hsn-foot no-print">HSN Sentinel &middot; Recommendations only, no action is ever executed &middot; Trained on CICIDS2017</footer>
+
+<div class="offcanvas offcanvas-end sn-off" tabindex="-1" id="incidentDrawer" aria-labelledby="drawerTitle">
+  <div class="offcanvas-header">
+    <div><h2 class="h6 mb-1" id="drawerTitle">Incident</h2><div id="drawerSev"></div></div>
+    <button type="button" class="btn-close" data-bs-dismiss="offcanvas" aria-label="Close"></button>
+  </div>
+  <div class="offcanvas-body">
+    <ul class="nav sn-tabs mb-3" role="tablist">
+      <li class="nav-item"><button class="nav-link active" data-bs-toggle="tab" data-bs-target="#tab-overview" type="button" role="tab">Overview</button></li>
+      <li class="nav-item"><button class="nav-link" data-bs-toggle="tab" data-bs-target="#tab-evidence" type="button" role="tab">Evidence</button></li>
+      <li class="nav-item"><button class="nav-link" data-bs-toggle="tab" data-bs-target="#tab-response" type="button" role="tab">Response</button></li>
+    </ul>
+    <div id="drawerTriage" class="d-flex gap-2 mb-3 d-none">
+      <button type="button" class="btn btn-sm btn-sn" data-triage="acknowledged">Acknowledge</button>
+      <button type="button" class="btn btn-sm btn-sn" data-triage="resolved">Resolve</button>
+      <button type="button" class="btn btn-sm btn-ghost" data-triage="false_positive">False positive</button>
+      <button type="button" class="btn btn-sm btn-ghost" data-triage="open">Reopen</button>
+    </div>
+    <div class="tab-content">
+      <div class="tab-pane fade show active" id="tab-overview" role="tabpanel"></div>
+      <div class="tab-pane fade" id="tab-evidence" role="tabpanel"></div>
+      <div class="tab-pane fade" id="tab-response" role="tabpanel"></div>
+    </div>
+  </div>
+</div>
+
+<script src="{{ url_for('static', filename='vendor/bootstrap.bundle.min.js') }}"></script>
+{% block libs %}
+<script src="{{ url_for('static', filename='vendor/plotly-2.35.2.min.js') }}"></script>
+{% for f in ['config','mock-data','api','ui','charts'] %}<script src="{{ url_for('static', filename='js/' ~ f ~ '.js') }}"></script>{% endfor %}
+{% endblock %}
+{% block scripts %}{% endblock %}
+</body>
+</html>

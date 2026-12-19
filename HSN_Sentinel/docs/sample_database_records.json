@@ -1,0 +1,626 @@
+{
+  "schema_meta": {
+    "rows_in_run": 3,
+    "sample": [
+      {
+        "key": "created_at",
+        "value": "2026-12-01T06:26:38.576474+00:00"
+      },
+      {
+        "key": "db_schema_version",
+        "value": "1"
+      },
+      {
+        "key": "shared_schema_version",
+        "value": "1.0.0"
+      }
+    ]
+  },
+  "runs": {
+    "rows_in_run": 1,
+    "sample": [
+      {
+        "run_id": "run-mock00000001",
+        "schema_version": "1.0.0",
+        "created_at": "2026-11-19T10:00:00+00:00",
+        "stage": "responded",
+        "source_type": "auth_log",
+        "source_path": null,
+        "raw_record_count": 5,
+        "raw_options_json": {},
+        "workflow_status": "completed",
+        "saved_at": "2026-12-01T06:26:38.577953+00:00"
+      }
+    ]
+  },
+  "run_metadata": {
+    "rows_in_run": 1,
+    "sample": [
+      {
+        "run_id": "run-mock00000001",
+        "metadata_json": {
+          "detection.alerts": "<omitted: large JSON, same data as the alerts / incidents tables>",
+          "supervisor.incidents": "<omitted: large JSON, same data as the alerts / incidents tables>",
+          "supervisor.workflow_status": "completed",
+          "supervisor.final_report": "<omitted: large JSON, same data as the alerts / incidents tables>"
+        }
+      }
+    ]
+  },
+  "events": {
+    "rows_in_run": 5,
+    "sample": [
+      {
+        "run_id": "run-mock00000001",
+        "event_id": "evt-0001",
+        "seq": 0,
+        "timestamp": "2026-11-19T10:00:01+00:00",
+        "timestamp_epoch": 1795082401.0,
+        "source": "auth.log",
+        "event_type": "login_failed",
+        "src_ip": "203.0.113.50",
+        "dst_ip": "10.0.0.5",
+        "src_port": 51121,
+        "dst_port": 22,
+        "protocol": "tcp",
+        "user": "admin",
+        "host": "srv-01",
+        "action": "login",
+        "status": "failure",
+        "bytes_in": 120,
+        "bytes_out": 80,
+        "duration": 0.2,
+        "label": null,
+        "features_json": {
+          "duration": 0.2,
+          "bytes_in": 120.0,
+          "bytes_out": 80.0,
+          "src_port": 51121.0,
+          "dst_port": 22.0,
+          "failed_logins_1m": 1.0,
+          "conn_count_1m": 1.0,
+          "unique_dst_ports_1m": 1.0,
+          "error_rate_1m": 1.0
+        },
+        "attributes_json": {},
+        "raw": "Failed password for admin from 203.0.113.50 port 51121 ssh2"
+      },
+      {
+        "run_id": "run-mock00000001",
+        "event_id": "evt-0002",
+        "seq": 1,
+        "timestamp": "2026-11-19T10:00:02+00:00",
+        "timestamp_epoch": 1795082402.0,
+        "source": "auth.log",
+        "event_type": "login_failed",
+        "src_ip": "203.0.113.50",
+        "dst_ip": "10.0.0.5",
+        "src_port": 51122,
+        "dst_port": 22,
+        "protocol": "tcp",
+        "user": "admin",
+        "host": "srv-01",
+        "action": "login",
+        "status": "failure",
+        "bytes_in": 120,
+        "bytes_out": 80,
+        "duration": 0.2,
+        "label": null,
+        "features_json": {
+          "duration": 0.2,
+          "bytes_in": 120.0,
+          "bytes_out": 80.0,
+          "src_port": 51122.0,
+          "dst_port": 22.0,
+          "failed_logins_1m": 2.0,
+          "conn_count_1m": 2.0,
+          "unique_dst_ports_1m": 1.0,
+          "error_rate_1m": 1.0
+        },
+        "attributes_json": {},
+        "raw": "Failed password for admin from 203.0.113.50 port 51122 ssh2"
+      }
+    ]
+  },
+  "detections": {
+    "rows_in_run": 2,
+    "sample": [
+      {
+        "run_id": "run-mock00000001",
+        "detection_id": "det-0001",
+        "seq": 0,
+        "attack_type": "brute_force",
+        "confidence": 0.97,
+        "anomaly_score": 0.91,
+        "model_name": "mock_random_forest",
+        "model_version": "0.0.0-mock",
+        "detected_at": "2026-12-01T06:26:38.577489+00:00",
+        "explanation_json": {
+          "failed_logins_1m": 0.62,
+          "conn_count_1m": 0.21
+        }
+      },
+      {
+        "run_id": "run-mock00000001",
+        "detection_id": "det-0002",
+        "seq": 1,
+        "attack_type": "brute_force",
+        "confidence": 0.88,
+        "anomaly_score": 0.74,
+        "model_name": "mock_random_forest",
+        "model_version": "0.0.0-mock",
+        "detected_at": "2026-12-01T06:26:38.577504+00:00",
+        "explanation_json": {
+          "failed_logins_1m": 0.62,
+          "conn_count_1m": 0.21
+        }
+      }
+    ]
+  },
+  "detection_events": {
+    "rows_in_run": 5,
+    "sample": [
+      {
+        "run_id": "run-mock00000001",
+        "detection_id": "det-0001",
+        "event_id": "evt-0001",
+        "position": 0
+      },
+      {
+        "run_id": "run-mock00000001",
+        "detection_id": "det-0001",
+        "event_id": "evt-0002",
+        "position": 1
+      }
+    ]
+  },
+  "alerts": {
+    "rows_in_run": 2,
+    "sample": [
+      {
+        "run_id": "run-mock00000001",
+        "alert_id": "alr-0001",
+        "seq": 0,
+        "detection_id": "det-0001",
+        "attack_type": "brute_force",
+        "severity": "critical",
+        "confidence": 0.97,
+        "anomaly_score": 0.91,
+        "title": "Brute force attempt",
+        "summary": "Brute force attempt detected (critical severity, 97% confidence) from 203.0.113.50 to 10.0.0.5:22 over tcp (user admin).",
+        "first_seen": "2026-11-19T10:00:01+00:00",
+        "last_seen": "2026-11-19T10:00:04+00:00",
+        "src_ip": "203.0.113.50",
+        "dst_ip": "10.0.0.5",
+        "src_port": 51121,
+        "dst_port": 22,
+        "protocol": "tcp",
+        "user": "admin",
+        "host": "srv-01",
+        "event_ids_json": [
+          "evt-0001",
+          "evt-0002",
+          "evt-0003",
+          "evt-0004"
+        ],
+        "top_features_json": {
+          "failed_logins_1m": 0.62,
+          "conn_count_1m": 0.21
+        },
+        "model_name": "mock_random_forest",
+        "model_version": "0.0.0-mock",
+        "detected_at": "2026-12-01T06:26:38.577489+00:00",
+        "severity_basis": "preliminary severity = Severity.from_score(100 * confidence, risk.severity_thresholds)",
+        "schema_version": "1.0.0",
+        "triage_status": "acknowledged",
+        "notes": "Looking into the source IP.",
+        "created_at": "2026-12-01T06:26:38.577757+00:00",
+        "updated_at": "2026-12-01T06:26:38.580960+00:00"
+      },
+      {
+        "run_id": "run-mock00000001",
+        "alert_id": "alr-0002",
+        "seq": 1,
+        "detection_id": "det-0002",
+        "attack_type": "brute_force",
+        "severity": "critical",
+        "confidence": 0.88,
+        "anomaly_score": 0.74,
+        "title": "Brute force attempt",
+        "summary": "Brute force attempt detected (critical severity, 88% confidence) from 203.0.113.50 to 10.0.0.5:22 over tcp (user admin).",
+        "first_seen": "2026-11-19T10:00:09+00:00",
+        "last_seen": "2026-11-19T10:00:09+00:00",
+        "src_ip": "203.0.113.50",
+        "dst_ip": "10.0.0.5",
+        "src_port": 51125,
+        "dst_port": 22,
+        "protocol": "tcp",
+        "user": "admin",
+        "host": "srv-01",
+        "event_ids_json": [
+          "evt-0005"
+        ],
+        "top_features_json": {
+          "failed_logins_1m": 0.62,
+          "conn_count_1m": 0.21
+        },
+        "model_name": "mock_random_forest",
+        "model_version": "0.0.0-mock",
+        "detected_at": "2026-12-01T06:26:38.577504+00:00",
+        "severity_basis": "preliminary severity = Severity.from_score(100 * confidence, risk.severity_thresholds)",
+        "schema_version": "1.0.0",
+        "triage_status": "open",
+        "notes": "",
+        "created_at": "2026-12-01T06:26:38.577807+00:00",
+        "updated_at": "2026-12-01T06:26:38.577807+00:00"
+      }
+    ]
+  },
+  "investigations": {
+    "rows_in_run": 2,
+    "sample": [
+      {
+        "run_id": "run-mock00000001",
+        "investigation_id": "inv-0001",
+        "seq": 0,
+        "detection_id": "det-0001",
+        "summary": "4 failed SSH logins for 'admin' from 203.0.113.50 within 4 seconds.",
+        "confidence": 0.9,
+        "affected_hosts_json": [
+          "srv-01"
+        ],
+        "affected_users_json": [
+          "admin"
+        ],
+        "tactics_json": [
+          "Credential Access"
+        ],
+        "techniques_json": [
+          "T1110"
+        ],
+        "findings_json": [
+          "Rapid repeated authentication failures from one external IP"
+        ],
+        "created_at": "2026-12-01T06:26:38.577535+00:00"
+      },
+      {
+        "run_id": "run-mock00000001",
+        "investigation_id": "inv-0002",
+        "seq": 1,
+        "detection_id": "det-0002",
+        "summary": "Successful SSH login for 'admin' right after repeated failures from the same IP.",
+        "confidence": 0.85,
+        "affected_hosts_json": [
+          "srv-01"
+        ],
+        "affected_users_json": [
+          "admin"
+        ],
+        "tactics_json": [
+          "Credential Access",
+          "Initial Access"
+        ],
+        "techniques_json": [
+          "T1110",
+          "T1078"
+        ],
+        "findings_json": [
+          "Possible account compromise: success follows brute-force pattern"
+        ],
+        "created_at": "2026-12-01T06:26:38.577541+00:00"
+      }
+    ]
+  },
+  "investigation_events": {
+    "rows_in_run": 9,
+    "sample": [
+      {
+        "run_id": "run-mock00000001",
+        "investigation_id": "inv-0001",
+        "event_id": "evt-0001",
+        "position": 0
+      },
+      {
+        "run_id": "run-mock00000001",
+        "investigation_id": "inv-0001",
+        "event_id": "evt-0002",
+        "position": 1
+      }
+    ]
+  },
+  "timeline_entries": {
+    "rows_in_run": 5,
+    "sample": [
+      {
+        "entry_id": 1,
+        "run_id": "run-mock00000001",
+        "investigation_id": "inv-0001",
+        "position": 0,
+        "timestamp": "2026-11-19T10:00:01+00:00",
+        "event_id": "evt-0001",
+        "description": "Failed SSH login"
+      },
+      {
+        "entry_id": 2,
+        "run_id": "run-mock00000001",
+        "investigation_id": "inv-0001",
+        "position": 1,
+        "timestamp": "2026-11-19T10:00:02+00:00",
+        "event_id": "evt-0002",
+        "description": "Failed SSH login"
+      }
+    ]
+  },
+  "iocs": {
+    "rows_in_run": 2,
+    "sample": [
+      {
+        "ioc_id": 1,
+        "run_id": "run-mock00000001",
+        "investigation_id": "inv-0001",
+        "position": 0,
+        "ioc_type": "ip",
+        "value": "203.0.113.50",
+        "context": "source of repeated failed SSH logins"
+      },
+      {
+        "ioc_id": 2,
+        "run_id": "run-mock00000001",
+        "investigation_id": "inv-0002",
+        "position": 0,
+        "ioc_type": "ip",
+        "value": "203.0.113.50",
+        "context": "source of repeated failed SSH logins"
+      }
+    ]
+  },
+  "risk_assessments": {
+    "rows_in_run": 2,
+    "sample": [
+      {
+        "run_id": "run-mock00000001",
+        "assessment_id": "ra-0001",
+        "seq": 0,
+        "detection_id": "det-0001",
+        "investigation_id": "inv-0001",
+        "risk_score": 78.5,
+        "severity": "high",
+        "rank": 2,
+        "factors_json": {
+          "detection_confidence": 0.97,
+          "asset_criticality": 0.6,
+          "event_volume": 0.4,
+          "ioc_reputation": 0.5,
+          "recurrence": 0.3
+        },
+        "rationale": "High-confidence brute force against a server.",
+        "created_at": "2026-12-01T06:26:38.577555+00:00"
+      },
+      {
+        "run_id": "run-mock00000001",
+        "assessment_id": "ra-0002",
+        "seq": 1,
+        "detection_id": "det-0002",
+        "investigation_id": "inv-0002",
+        "risk_score": 86.0,
+        "severity": "critical",
+        "rank": 1,
+        "factors_json": {
+          "detection_confidence": 0.88,
+          "asset_criticality": 0.9,
+          "event_volume": 0.5,
+          "ioc_reputation": 0.7,
+          "recurrence": 0.6
+        },
+        "rationale": "Likely successful compromise of an admin account.",
+        "created_at": "2026-12-01T06:26:38.577560+00:00"
+      }
+    ]
+  },
+  "response_actions": {
+    "rows_in_run": 3,
+    "sample": [
+      {
+        "run_id": "run-mock00000001",
+        "action_id": "act-0001",
+        "seq": 0,
+        "assessment_id": "ra-0002",
+        "action_type": "block_ip",
+        "target": "203.0.113.50",
+        "rationale": "Source of confirmed brute-force activity.",
+        "priority": 1,
+        "automated": 0,
+        "status": "approved",
+        "created_at": "2026-12-01T06:26:38.577572+00:00",
+        "updated_at": "2026-12-01T06:26:38.581324+00:00"
+      },
+      {
+        "run_id": "run-mock00000001",
+        "action_id": "act-0002",
+        "seq": 1,
+        "assessment_id": "ra-0002",
+        "action_type": "reset_credentials",
+        "target": "admin",
+        "rationale": "Account may be compromised.",
+        "priority": 1,
+        "automated": 0,
+        "status": "proposed",
+        "created_at": "2026-12-01T06:26:38.577577+00:00",
+        "updated_at": "2026-12-01T06:26:38.577577+00:00"
+      }
+    ]
+  },
+  "reports": {
+    "rows_in_run": 1,
+    "sample": [
+      {
+        "run_id": "run-mock00000001",
+        "report_id": "rep-0001",
+        "title": "Sentinel AI Incident Report",
+        "summary": "2 detections (1 critical, 1 high) from 5 events.",
+        "generated_at": "2026-11-19T10:00:30+00:00",
+        "totals_json": {
+          "events": 5,
+          "detections": 2,
+          "investigations": 2,
+          "responses": 3
+        },
+        "severity_counts_json": {
+          "critical": 1,
+          "high": 1
+        },
+        "top_findings_json": [
+          "Possible account compromise: success follows brute-force pattern"
+        ],
+        "output_paths_json": {}
+      }
+    ]
+  },
+  "incidents": {
+    "rows_in_run": 2,
+    "sample": [
+      {
+        "run_id": "run-mock00000001",
+        "incident_id": "incident-det-0001",
+        "seq": 0,
+        "detection_id": "det-0001",
+        "investigation_id": "inv-0001",
+        "assessment_id": "ra-0001",
+        "attack_type": "brute_force",
+        "confidence": 0.97,
+        "anomaly_score": 0.91,
+        "risk_score": 78.5,
+        "severity": "high",
+        "event_ids_json": [
+          "evt-0001",
+          "evt-0002",
+          "evt-0003",
+          "evt-0004"
+        ],
+        "related_event_ids_json": [
+          "evt-0001",
+          "evt-0002",
+          "evt-0003",
+          "evt-0004"
+        ],
+        "investigation_summary": "4 failed SSH logins for 'admin' from 203.0.113.50 within 4 seconds.",
+        "findings_json": [
+          "Rapid repeated authentication failures from one external IP"
+        ],
+        "iocs_json": [
+          {
+            "ioc_type": "ip",
+            "value": "203.0.113.50",
+            "context": "source of repeated failed SSH logins"
+          }
+        ],
+        "tactics_json": [
+          "Credential Access"
+        ],
+        "techniques_json": [
+          "T1110"
+        ],
+        "completeness": "complete",
+        "triage_status": "resolved",
+        "notes": "Handled by SOC.",
+        "created_at": "2026-12-01T06:26:38.577837+00:00",
+        "updated_at": "2026-12-01T06:26:38.581168+00:00"
+      },
+      {
+        "run_id": "run-mock00000001",
+        "incident_id": "incident-det-0002",
+        "seq": 1,
+        "detection_id": "det-0002",
+        "investigation_id": "inv-0002",
+        "assessment_id": "ra-0002",
+        "attack_type": "brute_force",
+        "confidence": 0.88,
+        "anomaly_score": 0.74,
+        "risk_score": 86.0,
+        "severity": "critical",
+        "event_ids_json": [
+          "evt-0005"
+        ],
+        "related_event_ids_json": [
+          "evt-0001",
+          "evt-0002",
+          "evt-0003",
+          "evt-0004",
+          "evt-0005"
+        ],
+        "investigation_summary": "Successful SSH login for 'admin' right after repeated failures from the same IP.",
+        "findings_json": [
+          "Possible account compromise: success follows brute-force pattern"
+        ],
+        "iocs_json": [
+          {
+            "ioc_type": "ip",
+            "value": "203.0.113.50",
+            "context": "source of repeated failed SSH logins"
+          }
+        ],
+        "tactics_json": [
+          "Credential Access",
+          "Initial Access"
+        ],
+        "techniques_json": [
+          "T1110",
+          "T1078"
+        ],
+        "completeness": "complete",
+        "triage_status": "open",
+        "notes": "",
+        "created_at": "2026-12-01T06:26:38.577857+00:00",
+        "updated_at": "2026-12-01T06:26:38.577857+00:00"
+      }
+    ]
+  },
+  "incident_events": {
+    "rows_in_run": 9,
+    "sample": [
+      {
+        "run_id": "run-mock00000001",
+        "incident_id": "incident-det-0001",
+        "event_id": "evt-0001",
+        "is_seed": 1
+      },
+      {
+        "run_id": "run-mock00000001",
+        "incident_id": "incident-det-0001",
+        "event_id": "evt-0002",
+        "is_seed": 1
+      }
+    ]
+  },
+  "agent_runs": {
+    "rows_in_run": 5,
+    "sample": [
+      {
+        "run_id": "run-mock00000001",
+        "seq": 0,
+        "agent": "ingestion",
+        "status": "success",
+        "started_at": "2026-11-19T10:00:00+00:00",
+        "finished_at": "2026-11-19T10:00:01+00:00",
+        "duration_ms": 1000.0,
+        "items_in": 5,
+        "items_out": 5
+      },
+      {
+        "run_id": "run-mock00000001",
+        "seq": 1,
+        "agent": "detection",
+        "status": "success",
+        "started_at": "2026-11-19T10:00:00+00:00",
+        "finished_at": "2026-11-19T10:00:01+00:00",
+        "duration_ms": 1000.0,
+        "items_in": 5,
+        "items_out": 2
+      }
+    ]
+  },
+  "agent_errors": {
+    "rows_in_run": 0,
+    "sample": []
+  }
+}

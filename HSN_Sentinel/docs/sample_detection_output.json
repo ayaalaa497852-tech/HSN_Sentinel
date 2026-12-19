@@ -1,0 +1,383 @@
+{
+  "note": "Sample output of DetectionAgent (real model, confidence_threshold=0.2) on data/samples/cicids2017_sample.csv; one example per attack type.",
+  "summary": {
+    "model_name": "sentinel_rf_balanced",
+    "model_version": "0.1.0",
+    "model_is_mock": false,
+    "model_attack_threshold": 0.2,
+    "confidence_threshold": 0.2,
+    "events_scored": 150,
+    "events_skipped": 0,
+    "flagged_by_model": 110,
+    "below_confidence_threshold": 0,
+    "inconsistent_predictions": 0,
+    "detections": 110,
+    "by_attack_type": {
+      "anomaly": 14,
+      "dos": 40,
+      "port_scan": 8,
+      "brute_force": 24,
+      "malware": 8,
+      "privilege_escalation": 8,
+      "data_exfiltration": 8
+    },
+    "by_severity": {
+      "low": 4,
+      "critical": 106
+    }
+  },
+  "detections": [
+    {
+      "event_ids": [
+        "evt-60eb23b7b0f8"
+      ],
+      "attack_type": "anomaly",
+      "confidence": 0.39,
+      "detection_id": "det-782c4ddb7092",
+      "anomaly_score": 0.294734,
+      "model_name": "sentinel_rf_balanced",
+      "model_version": "0.1.0",
+      "detected_at": "2026-11-25T22:18:25.383098+00:00",
+      "explanation": {
+        "dst_port": 0.4059,
+        "duration": 0.2553,
+        "bytes_out": 0.2155,
+        "bytes_in": 0.1233
+      }
+    },
+    {
+      "event_ids": [
+        "evt-49136ec64f96"
+      ],
+      "attack_type": "dos",
+      "confidence": 1.0,
+      "detection_id": "det-30cd41162d90",
+      "anomaly_score": 0.559639,
+      "model_name": "sentinel_rf_balanced",
+      "model_version": "0.1.0",
+      "detected_at": "2026-11-25T22:18:25.383219+00:00",
+      "explanation": {
+        "duration": 0.4794,
+        "bytes_out": 0.2266,
+        "bytes_in": 0.167,
+        "dst_port": 0.127
+      }
+    },
+    {
+      "event_ids": [
+        "evt-d55509c4af21"
+      ],
+      "attack_type": "port_scan",
+      "confidence": 1.0,
+      "detection_id": "det-81665f3ed57d",
+      "anomaly_score": 0.920508,
+      "model_name": "sentinel_rf_balanced",
+      "model_version": "0.1.0",
+      "detected_at": "2026-11-25T22:18:25.383587+00:00",
+      "explanation": {
+        "bytes_in": 0.4592,
+        "bytes_out": 0.4537,
+        "duration": 0.0794,
+        "dst_port": 0.0077
+      }
+    },
+    {
+      "event_ids": [
+        "evt-6dccfa6a0b94"
+      ],
+      "attack_type": "brute_force",
+      "confidence": 1.0,
+      "detection_id": "det-a37f2b295ac9",
+      "anomaly_score": 0.886197,
+      "model_name": "sentinel_rf_balanced",
+      "model_version": "0.1.0",
+      "detected_at": "2026-11-25T22:18:25.383644+00:00",
+      "explanation": {
+        "bytes_in": 0.3888,
+        "bytes_out": 0.3687,
+        "duration": 0.2284,
+        "dst_port": 0.0141
+      }
+    },
+    {
+      "event_ids": [
+        "evt-d546457eacb8"
+      ],
+      "attack_type": "malware",
+      "confidence": 1.0,
+      "detection_id": "det-2c078c20a555",
+      "anomaly_score": 0.824406,
+      "model_name": "sentinel_rf_balanced",
+      "model_version": "0.1.0",
+      "detected_at": "2026-11-25T22:18:25.383896+00:00",
+      "explanation": {
+        "dst_port": 0.7545,
+        "bytes_in": 0.1416,
+        "bytes_out": 0.0617,
+        "duration": 0.0422
+      }
+    },
+    {
+      "event_ids": [
+        "evt-4b5d98592258"
+      ],
+      "attack_type": "privilege_escalation",
+      "confidence": 1.0,
+      "detection_id": "det-4e44ffe8a3cd",
+      "anomaly_score": 0.385254,
+      "model_name": "sentinel_rf_balanced",
+      "model_version": "0.1.0",
+      "detected_at": "2026-11-25T22:18:25.383947+00:00",
+      "explanation": {
+        "bytes_out": 0.5044,
+        "duration": 0.3143,
+        "bytes_in": 0.1812,
+        "dst_port": 0.0001
+      }
+    },
+    {
+      "event_ids": [
+        "evt-ce1d5e0a1288"
+      ],
+      "attack_type": "data_exfiltration",
+      "confidence": 1.0,
+      "detection_id": "det-567b875fb6c3",
+      "anomaly_score": 0.520802,
+      "model_name": "sentinel_rf_balanced",
+      "model_version": "0.1.0",
+      "detected_at": "2026-11-25T22:18:25.383997+00:00",
+      "explanation": {
+        "bytes_in": 0.4609,
+        "duration": 0.307,
+        "bytes_out": 0.1915,
+        "dst_port": 0.0405
+      }
+    }
+  ],
+  "alerts": [
+    {
+      "alert_id": "alr-7b51445036d8",
+      "detection_id": "det-782c4ddb7092",
+      "event_ids": [
+        "evt-60eb23b7b0f8"
+      ],
+      "attack_type": "anomaly",
+      "severity": "low",
+      "confidence": 0.39,
+      "anomaly_score": 0.294734,
+      "title": "Anomalous activity",
+      "summary": "Anomalous activity detected (low severity, 39% confidence) from unknown source.",
+      "first_seen": "2026-11-25T22:18:24.504686+00:00",
+      "last_seen": "2026-11-25T22:18:24.504686+00:00",
+      "src_ip": null,
+      "dst_ip": null,
+      "src_port": 0,
+      "dst_port": 443,
+      "protocol": null,
+      "user": null,
+      "host": null,
+      "top_features": {
+        "dst_port": 0.4059,
+        "duration": 0.2553,
+        "bytes_out": 0.2155
+      },
+      "model_name": "sentinel_rf_balanced",
+      "model_version": "0.1.0",
+      "detected_at": "2026-11-25T22:18:25.383098+00:00",
+      "severity_basis": "preliminary severity = Severity.from_score(100 * confidence, risk.severity_thresholds); the Risk agent assigns the final severity",
+      "schema_version": "1.0.0"
+    },
+    {
+      "alert_id": "alr-dc0dde552162",
+      "detection_id": "det-30cd41162d90",
+      "event_ids": [
+        "evt-49136ec64f96"
+      ],
+      "attack_type": "dos",
+      "severity": "critical",
+      "confidence": 1.0,
+      "anomaly_score": 0.559639,
+      "title": "Denial-of-service traffic",
+      "summary": "Denial-of-service traffic detected (critical severity, 100% confidence) from unknown source.",
+      "first_seen": "2026-11-25T22:18:24.505305+00:00",
+      "last_seen": "2026-11-25T22:18:24.505305+00:00",
+      "src_ip": null,
+      "dst_ip": null,
+      "src_port": 0,
+      "dst_port": 443,
+      "protocol": null,
+      "user": null,
+      "host": null,
+      "top_features": {
+        "duration": 0.4794,
+        "bytes_out": 0.2266,
+        "bytes_in": 0.167
+      },
+      "model_name": "sentinel_rf_balanced",
+      "model_version": "0.1.0",
+      "detected_at": "2026-11-25T22:18:25.383219+00:00",
+      "severity_basis": "preliminary severity = Severity.from_score(100 * confidence, risk.severity_thresholds); the Risk agent assigns the final severity",
+      "schema_version": "1.0.0"
+    },
+    {
+      "alert_id": "alr-a7d4008dc9af",
+      "detection_id": "det-81665f3ed57d",
+      "event_ids": [
+        "evt-d55509c4af21"
+      ],
+      "attack_type": "port_scan",
+      "severity": "critical",
+      "confidence": 1.0,
+      "anomaly_score": 0.920508,
+      "title": "Port scan",
+      "summary": "Port scan detected (critical severity, 100% confidence) from unknown source.",
+      "first_seen": "2026-11-25T22:18:24.507370+00:00",
+      "last_seen": "2026-11-25T22:18:24.507370+00:00",
+      "src_ip": null,
+      "dst_ip": null,
+      "src_port": 0,
+      "dst_port": 22,
+      "protocol": null,
+      "user": null,
+      "host": null,
+      "top_features": {
+        "bytes_in": 0.4592,
+        "bytes_out": 0.4537,
+        "duration": 0.0794
+      },
+      "model_name": "sentinel_rf_balanced",
+      "model_version": "0.1.0",
+      "detected_at": "2026-11-25T22:18:25.383587+00:00",
+      "severity_basis": "preliminary severity = Severity.from_score(100 * confidence, risk.severity_thresholds); the Risk agent assigns the final severity",
+      "schema_version": "1.0.0"
+    },
+    {
+      "alert_id": "alr-39bf8b8d13de",
+      "detection_id": "det-a37f2b295ac9",
+      "event_ids": [
+        "evt-6dccfa6a0b94"
+      ],
+      "attack_type": "brute_force",
+      "severity": "critical",
+      "confidence": 1.0,
+      "anomaly_score": 0.886197,
+      "title": "Brute-force attempt",
+      "summary": "Brute-force attempt detected (critical severity, 100% confidence) from unknown source.",
+      "first_seen": "2026-11-25T22:18:24.507718+00:00",
+      "last_seen": "2026-11-25T22:18:24.507718+00:00",
+      "src_ip": null,
+      "dst_ip": null,
+      "src_port": 0,
+      "dst_port": 21,
+      "protocol": null,
+      "user": null,
+      "host": null,
+      "top_features": {
+        "bytes_in": 0.3888,
+        "bytes_out": 0.3687,
+        "duration": 0.2284
+      },
+      "model_name": "sentinel_rf_balanced",
+      "model_version": "0.1.0",
+      "detected_at": "2026-11-25T22:18:25.383644+00:00",
+      "severity_basis": "preliminary severity = Severity.from_score(100 * confidence, risk.severity_thresholds); the Risk agent assigns the final severity",
+      "schema_version": "1.0.0"
+    },
+    {
+      "alert_id": "alr-fb1f80fb11c2",
+      "detection_id": "det-2c078c20a555",
+      "event_ids": [
+        "evt-d546457eacb8"
+      ],
+      "attack_type": "malware",
+      "severity": "critical",
+      "confidence": 1.0,
+      "anomaly_score": 0.824406,
+      "title": "Possible malware activity",
+      "summary": "Possible malware activity detected (critical severity, 100% confidence) from unknown source.",
+      "first_seen": "2026-11-25T22:18:24.509731+00:00",
+      "last_seen": "2026-11-25T22:18:24.509731+00:00",
+      "src_ip": null,
+      "dst_ip": null,
+      "src_port": 0,
+      "dst_port": 8080,
+      "protocol": null,
+      "user": null,
+      "host": null,
+      "top_features": {
+        "dst_port": 0.7545,
+        "bytes_in": 0.1416,
+        "bytes_out": 0.0617
+      },
+      "model_name": "sentinel_rf_balanced",
+      "model_version": "0.1.0",
+      "detected_at": "2026-11-25T22:18:25.383896+00:00",
+      "severity_basis": "preliminary severity = Severity.from_score(100 * confidence, risk.severity_thresholds); the Risk agent assigns the final severity",
+      "schema_version": "1.0.0"
+    },
+    {
+      "alert_id": "alr-58b6edd05cb9",
+      "detection_id": "det-4e44ffe8a3cd",
+      "event_ids": [
+        "evt-4b5d98592258"
+      ],
+      "attack_type": "privilege_escalation",
+      "severity": "critical",
+      "confidence": 1.0,
+      "anomaly_score": 0.385254,
+      "title": "Possible privilege escalation",
+      "summary": "Possible privilege escalation detected (critical severity, 100% confidence) from unknown source.",
+      "first_seen": "2026-11-25T22:18:24.510051+00:00",
+      "last_seen": "2026-11-25T22:18:24.510051+00:00",
+      "src_ip": null,
+      "dst_ip": null,
+      "src_port": 0,
+      "dst_port": 80,
+      "protocol": null,
+      "user": null,
+      "host": null,
+      "top_features": {
+        "bytes_out": 0.5044,
+        "duration": 0.3143,
+        "bytes_in": 0.1812
+      },
+      "model_name": "sentinel_rf_balanced",
+      "model_version": "0.1.0",
+      "detected_at": "2026-11-25T22:18:25.383947+00:00",
+      "severity_basis": "preliminary severity = Severity.from_score(100 * confidence, risk.severity_thresholds); the Risk agent assigns the final severity",
+      "schema_version": "1.0.0"
+    },
+    {
+      "alert_id": "alr-cf3b02f3f058",
+      "detection_id": "det-567b875fb6c3",
+      "event_ids": [
+        "evt-ce1d5e0a1288"
+      ],
+      "attack_type": "data_exfiltration",
+      "severity": "critical",
+      "confidence": 1.0,
+      "anomaly_score": 0.520802,
+      "title": "Possible data exfiltration",
+      "summary": "Possible data exfiltration detected (critical severity, 100% confidence) from unknown source.",
+      "first_seen": "2026-11-25T22:18:24.510371+00:00",
+      "last_seen": "2026-11-25T22:18:24.510371+00:00",
+      "src_ip": null,
+      "dst_ip": null,
+      "src_port": 0,
+      "dst_port": 443,
+      "protocol": null,
+      "user": null,
+      "host": null,
+      "top_features": {
+        "bytes_in": 0.4609,
+        "duration": 0.307,
+        "bytes_out": 0.1915
+      },
+      "model_name": "sentinel_rf_balanced",
+      "model_version": "0.1.0",
+      "detected_at": "2026-11-25T22:18:25.383997+00:00",
+      "severity_basis": "preliminary severity = Severity.from_score(100 * confidence, risk.severity_thresholds); the Risk agent assigns the final severity",
+      "schema_version": "1.0.0"
+    }
+  ]
+}

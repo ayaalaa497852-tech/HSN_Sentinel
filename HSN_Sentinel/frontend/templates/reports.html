@@ -1,0 +1,45 @@
+{% extends "base.html" %}
+{% set page = "reports" %}
+{% block title %}Security Reports{% endblock %}
+{% block heading %}Security Reports{% endblock %}
+
+{% block content %}
+<div class="sn-card mb-3">
+  <div class="sn-card-h"><span id="repTitle">Report</span>
+    <div class="d-flex gap-2 no-print">
+      <button id="btnJson" class="btn btn-sm btn-sn" type="button">Download JSON</button>
+      <button id="btnCsv" class="btn btn-sm btn-sn" type="button">Incidents CSV</button>
+      <button id="btnPrint" class="btn btn-sm btn-ghost" type="button">Print / PDF</button>
+    </div>
+  </div>
+  <div class="sn-card-b">
+    <p id="repSummary" class="mb-2"></p>
+    <div class="text-muted small" id="repMeta"></div>
+  </div>
+</div>
+
+<div class="row g-3 mb-3">
+  <div class="col-6 col-xl-3"><div class="sn-card sn-kpi"><div class="label">Events</div><div class="value" id="rEvents">-</div></div></div>
+  <div class="col-6 col-xl-3"><div class="sn-card sn-kpi"><div class="label">Detections</div><div class="value" id="rDet">-</div></div></div>
+  <div class="col-6 col-xl-3"><div class="sn-card sn-kpi"><div class="label">Investigations</div><div class="value" id="rInv">-</div></div></div>
+  <div class="col-6 col-xl-3"><div class="sn-card sn-kpi"><div class="label">Responses</div><div class="value" id="rResp">-</div></div></div>
+</div>
+
+<div class="row g-3 mb-3">
+  <div class="col-lg-5"><div class="sn-card h-100"><div class="sn-card-h">Severity breakdown</div><div class="sn-card-b"><div id="chRepSev" class="chart"></div></div></div></div>
+  <div class="col-lg-7">
+    <div class="sn-card h-100"><div class="sn-card-h">Top findings</div><div class="sn-card-b" id="repFindings"></div></div>
+  </div>
+</div>
+
+<div class="row g-3">
+  <div class="col-lg-7"><div class="sn-card flush"><div class="sn-card-h">Pipeline run log</div><div class="sn-card-b" id="tblRunLog"></div></div></div>
+  <div class="col-lg-5">
+    <div class="sn-card h-100"><div class="sn-card-h">Report files &amp; errors</div><div class="sn-card-b" id="repFiles"></div></div>
+  </div>
+</div>
+{% endblock %}
+
+{% block scripts %}
+<script src="{{ url_for('static', filename='js/reports.js') }}"></script>
+{% endblock %}

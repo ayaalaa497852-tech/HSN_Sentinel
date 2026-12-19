@@ -1,0 +1,9 @@
+.git
+__pycache__
+*.pyc
+.venv
+tests
+data/*.db
+!data/sentinel_sample.db
+reports
+logs

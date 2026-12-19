@@ -1,0 +1,138 @@
+{
+  "preprocessing_version": "1.0.0",
+  "fitted_at": "2026-11-22T10:47:14.585472+00:00",
+  "feature_columns": [
+    "duration",
+    "bytes_in",
+    "bytes_out",
+    "src_port",
+    "dst_port",
+    "failed_logins_1m",
+    "conn_count_1m",
+    "unique_dst_ports_1m",
+    "error_rate_1m"
+  ],
+  "output_columns": [
+    "duration",
+    "bytes_in",
+    "bytes_out",
+    "src_port",
+    "dst_port",
+    "failed_logins_1m",
+    "conn_count_1m",
+    "unique_dst_ports_1m",
+    "error_rate_1m"
+  ],
+  "label_col": "attack_type",
+  "label_classes": [
+    "normal",
+    "dos",
+    "port_scan",
+    "brute_force",
+    "malware",
+    "data_exfiltration",
+    "privilege_escalation",
+    "phishing",
+    "anomaly",
+    "unknown"
+  ],
+  "cleaner": {
+    "feature_columns": [
+      "duration",
+      "bytes_in",
+      "bytes_out",
+      "src_port",
+      "dst_port",
+      "failed_logins_1m",
+      "conn_count_1m",
+      "unique_dst_ports_1m",
+      "error_rate_1m"
+    ],
+    "fill_values": {
+      "duration": 2.623965,
+      "bytes_in": 4236.5,
+      "bytes_out": 1089.5,
+      "src_port": 0.0,
+      "dst_port": 0.0,
+      "failed_logins_1m": 0.0,
+      "conn_count_1m": 0.0,
+      "unique_dst_ports_1m": 0.0,
+      "error_rate_1m": 0.0
+    }
+  },
+  "transformer": {
+    "feature_columns": [
+      "duration",
+      "bytes_in",
+      "bytes_out",
+      "src_port",
+      "dst_port",
+      "failed_logins_1m",
+      "conn_count_1m",
+      "unique_dst_ports_1m",
+      "error_rate_1m"
+    ],
+    "log_columns": [
+      "duration",
+      "bytes_in",
+      "bytes_out",
+      "failed_logins_1m",
+      "conn_count_1m",
+      "unique_dst_ports_1m"
+    ],
+    "include_protocol": false,
+    "drop_constant": false,
+    "center": {
+      "duration": 1.2866489946010113,
+      "bytes_in": 8.351639854897645,
+      "bytes_out": 6.990702292702895,
+      "src_port": 0.0,
+      "dst_port": 80.0,
+      "failed_logins_1m": 0.0,
+      "conn_count_1m": 0.0,
+      "unique_dst_ports_1m": 0.0,
+      "error_rate_1m": 0.0
+    },
+    "scale": {
+      "duration": 2.229667250561658,
+      "bytes_in": 2.762675566174808,
+      "bytes_out": 2.1125937438496916,
+      "src_port": 1.0,
+      "dst_port": 27.0,
+      "failed_logins_1m": 1.0,
+      "conn_count_1m": 1.0,
+      "unique_dst_ports_1m": 1.0,
+      "error_rate_1m": 1.0
+    },
+    "selected_columns": [
+      "duration",
+      "bytes_in",
+      "bytes_out",
+      "src_port",
+      "dst_port",
+      "failed_logins_1m",
+      "conn_count_1m",
+      "unique_dst_ports_1m",
+      "error_rate_1m"
+    ],
+    "constant_columns": [
+      "src_port",
+      "failed_logins_1m",
+      "conn_count_1m",
+      "unique_dst_ports_1m",
+      "error_rate_1m"
+    ],
+    "analysis": {
+      "constant_columns": [
+        "src_port",
+        "failed_logins_1m",
+        "conn_count_1m",
+        "unique_dst_ports_1m",
+        "error_rate_1m"
+      ],
+      "dropped_columns": [],
+      "high_correlation_pairs(>=0.95)": []
+    }
+  },
+  "n_training_rows": 118
+}

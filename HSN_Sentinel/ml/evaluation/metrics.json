@@ -1,0 +1,304 @@
+{
+  "trained_at": "2026-11-25T21:20:04.419838+00:00",
+  "duration_seconds": 2.7,
+  "model_path": "/home/claude/sentinel_ai/ml/models/detector.joblib",
+  "model_sha256": "a66e1159cad392dc159ea34e8231b5a8098a0f553b9e0cb656511f5d05bef48c",
+  "selected_model": "rf_balanced",
+  "attack_threshold": 0.2,
+  "data": {
+    "source": "synthetic (data/prepare_dataset.generate_dev_sample)",
+    "rows_loaded": 6500,
+    "rows_per_attack": 250,
+    "benign_rows": 3000,
+    "seed": 42,
+    "synthetic": true,
+    "duplicates_removed": 0,
+    "class_counts_after_dedup": {
+      "normal": 3000,
+      "dos": 1250,
+      "brute_force": 750,
+      "anomaly": 500,
+      "port_scan": 250,
+      "malware": 250,
+      "privilege_escalation": 250,
+      "data_exfiltration": 250
+    },
+    "train_rows": 5200,
+    "test_rows": 1300,
+    "test_size": 0.2
+  },
+  "preprocessing": {
+    "constant_columns": [
+      "src_port",
+      "failed_logins_1m",
+      "conn_count_1m",
+      "unique_dst_ports_1m",
+      "error_rate_1m"
+    ]
+  },
+  "feature_importances": {
+    "duration": 0.3517,
+    "bytes_in": 0.2547,
+    "bytes_out": 0.2918,
+    "src_port": 0.0,
+    "dst_port": 0.1018,
+    "failed_logins_1m": 0.0,
+    "conn_count_1m": 0.0,
+    "unique_dst_ports_1m": 0.0,
+    "error_rate_1m": 0.0
+  },
+  "comparison": {
+    "rf_balanced": {
+      "attack_threshold": 0.2,
+      "oob": {
+        "method": "max F2 on out-of-bag predictions",
+        "oob_rows": 5200,
+        "f2": 0.9712,
+        "recall": 0.9786,
+        "precision": 0.9429,
+        "oob_macro_f1": 0.9443
+      },
+      "test_binary": {
+        "recall": 0.9757,
+        "precision": 0.946,
+        "f1": 0.9606,
+        "f2": 0.9696,
+        "false_negative_rate": 0.0243,
+        "false_positive_rate": 0.065,
+        "accuracy": 0.9569
+      },
+      "test_macro_f1": 0.9466,
+      "test_accuracy": 0.9431
+    },
+    "rf_unweighted": {
+      "attack_threshold": 0.15,
+      "oob": {
+        "method": "max F2 on out-of-bag predictions",
+        "oob_rows": 5200,
+        "f2": 0.9691,
+        "recall": 0.9811,
+        "precision": 0.924,
+        "oob_macro_f1": 0.9387
+      },
+      "test_binary": {
+        "recall": 0.9814,
+        "precision": 0.9296,
+        "f1": 0.9548,
+        "f2": 0.9706,
+        "false_negative_rate": 0.0186,
+        "false_positive_rate": 0.0867,
+        "accuracy": 0.95
+      },
+      "test_macro_f1": 0.9408,
+      "test_accuracy": 0.9346
+    },
+    "isolation_forest": {
+      "note": "unsupervised, attack vs normal only (cannot name the attack type)",
+      "test_binary": {
+        "recall": 0.4686,
+        "precision": 0.9213,
+        "f1": 0.6212,
+        "f2": 0.5196,
+        "false_negative_rate": 0.5314,
+        "false_positive_rate": 0.0467,
+        "accuracy": 0.6923
+      }
+    }
+  },
+  "test_metrics": {
+    "n_samples": 1300,
+    "binary": {
+      "accuracy": 0.9569,
+      "precision": 0.946,
+      "recall": 0.9757,
+      "f1": 0.9606,
+      "f2": 0.9696,
+      "false_negative_rate": 0.0243,
+      "false_positive_rate": 0.065,
+      "tp": 683,
+      "fp": 39,
+      "tn": 561,
+      "fn": 17,
+      "confusion_matrix": {
+        "labels": [
+          "normal",
+          "attack"
+        ],
+        "matrix": [
+          [
+            561,
+            39
+          ],
+          [
+            17,
+            683
+          ]
+        ]
+      }
+    },
+    "multiclass": {
+      "accuracy": 0.9431,
+      "macro_precision": 0.9402,
+      "macro_recall": 0.9559,
+      "macro_f1": 0.9466,
+      "weighted_f1": 0.9454,
+      "per_class": {
+        "normal": {
+          "precision": 0.9706,
+          "recall": 0.935,
+          "f1": 0.9525,
+          "support": 600
+        },
+        "anomaly": {
+          "precision": 0.6457,
+          "recall": 0.82,
+          "f1": 0.7225,
+          "support": 100
+        },
+        "brute_force": {
+          "precision": 0.9247,
+          "recall": 0.9,
+          "f1": 0.9122,
+          "support": 150
+        },
+        "data_exfiltration": {
+          "precision": 1.0,
+          "recall": 1.0,
+          "f1": 1.0,
+          "support": 50
+        },
+        "dos": {
+          "precision": 1.0,
+          "recall": 0.992,
+          "f1": 0.996,
+          "support": 250
+        },
+        "malware": {
+          "precision": 0.9804,
+          "recall": 1.0,
+          "f1": 0.9901,
+          "support": 50
+        },
+        "port_scan": {
+          "precision": 1.0,
+          "recall": 1.0,
+          "f1": 1.0,
+          "support": 50
+        },
+        "privilege_escalation": {
+          "precision": 1.0,
+          "recall": 1.0,
+          "f1": 1.0,
+          "support": 50
+        }
+      },
+      "confusion_matrix": {
+        "labels": [
+          "normal",
+          "anomaly",
+          "brute_force",
+          "data_exfiltration",
+          "dos",
+          "malware",
+          "port_scan",
+          "privilege_escalation"
+        ],
+        "matrix": [
+          [
+            561,
+            35,
+            4,
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          [
+            11,
+            82,
+            7,
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          [
+            5,
+            10,
+            135,
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          [
+            0,
+            0,
+            0,
+            50,
+            0,
+            0,
+            0,
+            0
+          ],
+          [
+            1,
+            0,
+            0,
+            0,
+            248,
+            1,
+            0,
+            0
+          ],
+          [
+            0,
+            0,
+            0,
+            0,
+            0,
+            50,
+            0,
+            0
+          ],
+          [
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            50,
+            0
+          ],
+          [
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            50
+          ]
+        ]
+      }
+    },
+    "attack_threshold": 0.2
+  },
+  "anomaly_params": {
+    "score_min": 0.44158364547411555,
+    "score_max": 0.7390172005706125,
+    "raw_flag_threshold": 0.5993457505296632,
+    "flag_threshold": 0.5304112543871004
+  },
+  "environment": {
+    "python": "3.13.18",
+    "sklearn": "1.9.1",
+    "pandas": "3.0.5",
+    "numpy": "2.5.3"
+  }
+}

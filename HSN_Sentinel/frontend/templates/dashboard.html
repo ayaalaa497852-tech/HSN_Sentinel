@@ -1,0 +1,47 @@
+{% extends "base.html" %}
+{% set page = "dashboard" %}
+{% block title %}Dashboard{% endblock %}
+{% block heading %}Security Overview{% endblock %}
+
+{% block content %}
+<div class="row g-3 mb-3">
+  <div class="col-6 col-lg"><div class="sn-card sn-kpi"><div class="label">Total incidents</div><div class="value" id="kpiIncidents">-</div><div class="hint" id="kpiIncidentsHint">&nbsp;</div></div></div>
+  <div class="col-6 col-lg"><div class="sn-card sn-kpi crit"><div class="label">Critical alerts</div><div class="value" id="kpiCritical">-</div><div class="hint">Risk-agent severity = critical</div></div></div>
+  <div class="col-6 col-lg"><div class="sn-card sn-kpi warn"><div class="label">Open incidents</div><div class="value" id="kpiOpen">-</div><div class="hint" id="kpiOpenHint">&nbsp;</div></div></div>
+  <div class="col-6 col-lg"><div class="sn-card sn-kpi ok"><div class="label">Events analysed</div><div class="value" id="kpiEvents">-</div><div class="hint" id="kpiEventsHint">&nbsp;</div></div></div>
+  <div class="col-6 col-lg"><div class="sn-card sn-kpi ok"><div class="label">Resolved incidents</div><div class="value" id="kpiResolved">-</div><div class="hint">Closed by an analyst</div></div></div>
+</div>
+
+<div class="row g-3 mb-3">
+  <div class="col-12"><div class="sn-card flush"><div class="sn-card-h">Attack campaigns <span class="text-muted text-lowercase fw-normal">related incidents grouped by type, source and time</span></div><div class="sn-card-b sn-scroll" id="tblCampaigns"></div></div></div>
+</div>
+
+<div class="row g-3 mb-3">
+  <div class="col-lg-4"><div class="sn-card h-100"><div class="sn-card-h">Threat distribution</div><div class="sn-card-b"><div id="chThreats" class="chart"></div></div></div></div>
+  <div class="col-lg-4"><div class="sn-card h-100"><div class="sn-card-h">Incident status</div><div class="sn-card-b"><div id="chStatus" class="chart"></div></div></div></div>
+  <div class="col-lg-4"><div class="sn-card h-100"><div class="sn-card-h">Severity</div><div class="sn-card-b"><div id="chSeverity" class="chart"></div></div></div></div>
+</div>
+
+<div class="row g-3 mb-3">
+  <div class="col-12"><div class="sn-card"><div class="sn-card-h">Network activity <span class="text-muted text-lowercase fw-normal">events per 5 min</span></div><div class="sn-card-b"><div id="chActivity" class="chart"></div></div></div></div>
+</div>
+
+<div class="row g-3">
+  <div class="col-xl-7">
+    <div class="sn-card flush h-100">
+      <div class="sn-card-h">Recent security events <span class="text-muted text-lowercase fw-normal">click a row for incident details</span></div>
+      <div class="sn-card-b sn-scroll" id="tblRecent"></div>
+    </div>
+  </div>
+  <div class="col-xl-5">
+    <div class="sn-card h-100">
+      <div class="sn-card-h">Top incident &middot; evidence &amp; response</div>
+      <div class="sn-card-b" id="topIncident"></div>
+    </div>
+  </div>
+</div>
+{% endblock %}
+
+{% block scripts %}
+<script src="{{ url_for('static', filename='js/dashboard.js') }}"></script>
+{% endblock %}

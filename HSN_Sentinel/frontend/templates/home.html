@@ -1,0 +1,42 @@
+{% extends "base.html" %}
+{% set page = "home" %}
+{% block title %}AI threat detection{% endblock %}
+{% block body %}
+<main class="home">
+  <section class="hero">
+    <div class="ghost" aria-hidden="true">SENTINEL</div>
+    <div class="copy">
+      <span class="badge-pill"><i></i> Multi-agent security platform</span>
+      <h1>See the attack.<br>Before it <em>lands.</em></h1>
+      <p>Five AI agents read your network flows, detect intrusions, gather the evidence, score the risk and tell you what to do next.</p>
+      <div class="actions"><a class="btn-hsn lg" href="/analyze">Analyze your file &rarr;</a><a class="btn-line lg" href="/dashboard">Open live demo</a></div>
+    </div>
+    <div class="stage">
+      <canvas id="guardian" aria-label="Animated 3D sentinel core"></canvas>
+      <div class="float f1"><small>Flows analysed</small><b id="hEvents">&ndash;</b></div>
+      <div class="float f2"><small>Threats flagged</small><b id="hThreats">&ndash;</b></div>
+      <div class="float f3"><small>Attacks caught in testing</small><b id="hRecall">{{ '%.1f'|format(config.get('REAL_RECALL', 0) * 100) }}%</b></div>
+    </div>
+  </section>
+
+  <section class="agents">
+    <p class="eyebrow">How it works</p>
+    <h2>One file in. A full <em>investigation</em> out.</h2>
+    <div class="grid">
+      {% for n, t, d in [('01','Monitor','Reads and cleans every network flow in the file.'), ('02','Detect','A model trained on real captured attacks flags suspicious flows.'), ('03','Investigate','Links related events into a timeline with indicators and MITRE tactics.'), ('04','Score','Ranks each incident from 0 to 100 so you know where to start.'), ('05','Respond','Recommends blocking, isolating or monitoring. You decide.')] %}
+      <article><span>{{ n }}</span><h3>{{ t }}</h3><p>{{ d }}</p></article>
+      {% endfor %}
+    </div>
+  </section>
+
+  <section class="band">
+    <div><h2>Watch it guard <em>this website</em></h2><p>Every request reaching this server is checked in real time. Try a harmless fake attack and see it get caught.</p></div>
+    <a class="btn-hsn lg" href="/live">Open live monitor &rarr;</a>
+  </section>
+</main>
+{% endblock %}
+{% block libs %}{% endblock %}
+{% block scripts %}
+<script src="{{ url_for('static', filename='vendor/three.min.js') }}"></script>
+<script src="{{ url_for('static', filename='js/home.js') }}"></script>
+{% endblock %}

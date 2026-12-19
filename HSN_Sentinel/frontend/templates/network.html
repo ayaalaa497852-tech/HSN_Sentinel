@@ -1,0 +1,39 @@
+{% extends "base.html" %}
+{% set page = "network" %}
+{% block title %}Network Monitoring{% endblock %}
+{% block heading %}Network Monitoring{% endblock %}
+
+{% block content %}
+<div class="row g-3 mb-3">
+  <div class="col-6 col-xl-3"><div class="sn-card sn-kpi"><div class="label">Flows / events</div><div class="value" id="nEvents">-</div></div></div>
+  <div class="col-6 col-xl-3"><div class="sn-card sn-kpi"><div class="label">Total traffic</div><div class="value" id="nBytes">-</div><div class="hint" id="nBytesHint">&nbsp;</div></div></div>
+  <div class="col-6 col-xl-3"><div class="sn-card sn-kpi crit"><div class="label">Flagged events</div><div class="value" id="nFlagged">-</div></div></div>
+  <div class="col-6 col-xl-3"><div class="sn-card sn-kpi"><div class="label">Unique sources</div><div class="value" id="nSources">-</div></div></div>
+</div>
+
+<div class="row g-3 mb-3">
+  <div class="col-lg-6"><div class="sn-card h-100"><div class="sn-card-h">Event rate</div><div class="sn-card-b"><div id="chRate" class="chart"></div></div></div></div>
+  <div class="col-lg-6"><div class="sn-card h-100"><div class="sn-card-h">Traffic volume</div><div class="sn-card-b"><div id="chBytes" class="chart"></div></div></div></div>
+</div>
+
+<div class="row g-3 mb-3">
+  <div class="col-lg-4"><div class="sn-card h-100"><div class="sn-card-h">Protocols</div><div class="sn-card-b"><div id="chProto" class="chart"></div></div></div></div>
+  <div class="col-lg-4"><div class="sn-card h-100"><div class="sn-card-h">Top destination ports</div><div class="sn-card-b"><div id="chPorts" class="chart"></div></div></div></div>
+  <div class="col-lg-4"><div class="sn-card flush h-100"><div class="sn-card-h">Top sources by traffic</div><div class="sn-card-b sn-scroll" id="tblTalkers"></div></div></div>
+</div>
+
+<div class="sn-card flush">
+  <div class="sn-card-h">
+    <span>Live flow table</span>
+    <div class="d-flex gap-2 align-items-center no-print">
+      <input id="flowSearch" class="form-control form-control-sm" style="width:220px" type="search" placeholder="Filter by IP, host, port&hellip;" aria-label="Filter flows">
+      <div class="form-check form-switch m-0"><input class="form-check-input" type="checkbox" id="onlyFlagged"><label class="form-check-label small text-muted" for="onlyFlagged">Flagged only</label></div>
+    </div>
+  </div>
+  <div class="sn-card-b sn-scroll" id="tblFlows"></div>
+</div>
+{% endblock %}
+
+{% block scripts %}
+<script src="{{ url_for('static', filename='js/network.js') }}"></script>
+{% endblock %}

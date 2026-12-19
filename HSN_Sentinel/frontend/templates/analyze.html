@@ -1,0 +1,38 @@
+{% extends "base.html" %}
+{% set page = "analyze" %}
+{% block title %}Analyze{% endblock %}
+{% block body %}
+<main class="sn-content narrow">
+  <div class="center-head"><p class="eyebrow">Your data</p><h1>Analyze a <em>network capture</em></h1>
+    <p>Upload a CSV of network flows exported by CICFlowMeter. Results are visible only to you in this browser.</p></div>
+  <form id="form" class="drop">
+    <input id="file" type="file" accept=".csv" required>
+    <label for="file"><b id="fname">Drop your CSV here or click to choose</b><span>Up to 5,000 rows &middot; 8 MB</span></label>
+    <button class="btn-hsn lg" type="submit" id="go">Start analysis &rarr;</button>
+    <div id="msg" role="status"></div>
+  </form>
+  <p class="hint-line">No file yet? Download a real sample:
+    <a href="/static/samples/sample_flows.csv" download>sample_flows.csv</a></p>
+</main>
+{% endblock %}
+{% block libs %}{% endblock %}
+{% block scripts %}
+<script>
+(function () {
+  const form = document.getElementById("form"), file = document.getElementById("file"), msg = document.getElementById("msg"), go = document.getElementById("go");
+  const show = () => { if (file.files[0]) document.getElementById("fname").textContent = file.files[0].name; };
+  file.addEventListener("change", show);
+  ["dragover", "drop"].forEach((n) => form.addEventListener(n, (e) => { e.preventDefault(); if (n === "drop") { file.files = e.dataTransfer.files; show(); } }));
+  form.addEventListener("submit", async (e) => {
+    e.preventDefault(); go.disabled = true; msg.textContent = "The agents are working\u2026";
+    const data = new FormData(); data.append("file", file.files[0]);
+    try {
+      const res = await fetch("/api/analyze", { method: "POST", body: data, headers: { "X-Requested-With": "sentinel" } });
+      const body = await res.json();
+      if (!res.ok) throw new Error(body.error.message);
+      location.href = "/dashboard?run=" + encodeURIComponent(body.data.run_id);
+    } catch (err) { msg.textContent = err.message; go.disabled = false; }
+  });
+})();
+</script>
+{% endblock %}

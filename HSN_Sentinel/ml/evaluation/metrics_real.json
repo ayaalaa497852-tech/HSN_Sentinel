@@ -1,0 +1,166 @@
+{
+ "data": "CICIDS2017 (real captured traffic, 5 days)",
+ "unique_flows": 1857139,
+ "train_rows": 195954,
+ "test_rows": 371428,
+ "attack_threshold": 0.5,
+ "attacks_caught": 0.998,
+ "false_alarm_rate": 0.0096,
+ "per_class": {
+  "anomaly": {
+   "precision": 0.06487080813633865,
+   "recall": 0.8805970149253731,
+   "f1-score": 0.12083973374295955,
+   "support": 134.0
+  },
+  "brute_force": {
+   "precision": 0.7261353104726599,
+   "recall": 0.8883219954648526,
+   "f1-score": 0.7990821009688934,
+   "support": 1764.0
+  },
+  "data_exfiltration": {
+   "precision": 1.0,
+   "recall": 1.0,
+   "f1-score": 1.0,
+   "support": 2.0
+  },
+  "dos": {
+   "precision": 0.9904908559817119,
+   "recall": 0.9971711682915135,
+   "f1-score": 0.9938197862410602,
+   "support": 62570.0
+  },
+  "malware": {
+   "precision": 0.5402061855670103,
+   "recall": 0.9924242424242424,
+   "f1-score": 0.6995994659546061,
+   "support": 264.0
+  },
+  "normal": {
+   "precision": 0.999575017625238,
+   "recall": 0.990364434579668,
+   "f1-score": 0.9949484101674517,
+   "support": 306365.0
+  },
+  "port_scan": {
+   "precision": 0.7435294117647059,
+   "recall": 0.9813664596273292,
+   "f1-score": 0.8460508701472557,
+   "support": 322.0
+  },
+  "privilege_escalation": {
+   "precision": 1.0,
+   "recall": 0.7142857142857143,
+   "f1-score": 0.8333333333333334,
+   "support": 7.0
+  },
+  "accuracy": 0.9909753707313396,
+  "macro avg": {
+   "precision": 0.7581009486934581,
+   "recall": 0.9305663786998366,
+   "f1-score": 0.785959212569445,
+   "support": 371428.0
+  },
+  "weighted avg": {
+   "precision": 0.9958604074358253,
+   "recall": 0.9909753707313396,
+   "f1-score": 0.9931706899561097,
+   "support": 371428.0
+  }
+ },
+ "confusion": {
+  "labels": [
+   "anomaly",
+   "brute_force",
+   "data_exfiltration",
+   "dos",
+   "malware",
+   "normal",
+   "port_scan",
+   "privilege_escalation"
+  ],
+  "matrix": [
+   [
+    118,
+    11,
+    0,
+    1,
+    0,
+    4,
+    0,
+    0
+   ],
+   [
+    191,
+    1567,
+    0,
+    0,
+    0,
+    6,
+    0,
+    0
+   ],
+   [
+    0,
+    0,
+    2,
+    0,
+    0,
+    0,
+    0,
+    0
+   ],
+   [
+    20,
+    4,
+    0,
+    62393,
+    1,
+    111,
+    41,
+    0
+   ],
+   [
+    0,
+    0,
+    0,
+    0,
+    262,
+    2,
+    0,
+    0
+   ],
+   [
+    1489,
+    576,
+    0,
+    597,
+    222,
+    303413,
+    68,
+    0
+   ],
+   [
+    1,
+    0,
+    0,
+    1,
+    0,
+    4,
+    316,
+    0
+   ],
+   [
+    0,
+    0,
+    0,
+    0,
+    0,
+    2,
+    0,
+    5
+   ]
+  ]
+ }
+}

@@ -1,0 +1,28 @@
+{% extends "base.html" %}
+{% set page = "threats" %}
+{% block title %}Threat Detection{% endblock %}
+{% block heading %}Threat Detection{% endblock %}
+
+{% block content %}
+<div class="row g-3 mb-3">
+  <div class="col-lg-4"><div class="sn-card h-100"><div class="sn-card-h">By attack type</div><div class="sn-card-b"><div id="chType" class="chart"></div></div></div></div>
+  <div class="col-lg-4"><div class="sn-card h-100"><div class="sn-card-h">By severity</div><div class="sn-card-b"><div id="chSev" class="chart"></div></div></div></div>
+  <div class="col-lg-4"><div class="sn-card h-100"><div class="sn-card-h">Confidence vs risk</div><div class="sn-card-b"><div id="chScatter" class="chart"></div></div></div></div>
+</div>
+
+<div class="sn-card flush">
+  <div class="sn-card-h">
+    <span>Detections <span class="text-muted text-lowercase fw-normal" id="thCount"></span></span>
+    <div class="d-flex flex-wrap gap-2 no-print">
+      <input id="thSearch" class="form-control form-control-sm" style="width:200px" type="search" placeholder="Search IP, host, id&hellip;" aria-label="Search detections">
+      <select id="thType" class="form-select form-select-sm" style="width:auto" aria-label="Attack type"><option value="">All types</option></select>
+      <select id="thSev" class="form-select form-select-sm" style="width:auto" aria-label="Severity"><option value="">All severities</option></select>
+    </div>
+  </div>
+  <div class="sn-card-b sn-scroll" style="max-height:560px" id="tblThreats"></div>
+</div>
+{% endblock %}
+
+{% block scripts %}
+<script src="{{ url_for('static', filename='js/threats.js') }}"></script>
+{% endblock %}

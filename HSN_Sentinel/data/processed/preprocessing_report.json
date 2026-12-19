@@ -1,0 +1,87 @@
+{
+  "input": "data/samples/cicids2017_sample.csv",
+  "input_sha256": "3e2375a2d6ad3ab22f11ff70bfa743b3e4b0d4a814181c151be13ed5d0a492c9",
+  "seed": 42,
+  "test_size": 0.2,
+  "train_rows": 118,
+  "test_rows": 32,
+  "output_columns": [
+    "duration",
+    "bytes_in",
+    "bytes_out",
+    "src_port",
+    "dst_port",
+    "failed_logins_1m",
+    "conn_count_1m",
+    "unique_dst_ports_1m",
+    "error_rate_1m"
+  ],
+  "fit": {
+    "rows_in": 118,
+    "deduplicate": true,
+    "sanitize": {
+      "totals": {
+        "non_numeric": 0,
+        "infinite": 0,
+        "negative_clipped": 0,
+        "out_of_range_clipped": 0,
+        "missing": 0
+      },
+      "by_column": {},
+      "rows_repaired": 0
+    },
+    "rows_dropped_unusable": 0,
+    "rows_dropped_missing_label": 0,
+    "duplicates": {
+      "duplicates_removed": 0
+    },
+    "values_imputed": 0,
+    "class_counts": {
+      "dos": 32,
+      "normal": 30,
+      "brute_force": 19,
+      "anomaly": 13,
+      "port_scan": 6,
+      "malware": 6,
+      "privilege_escalation": 6,
+      "data_exfiltration": 6
+    },
+    "rows_out": 118,
+    "feature_analysis": {
+      "constant_columns": [
+        "src_port",
+        "failed_logins_1m",
+        "conn_count_1m",
+        "unique_dst_ports_1m",
+        "error_rate_1m"
+      ],
+      "dropped_columns": [],
+      "high_correlation_pairs(>=0.95)": []
+    },
+    "fill_values": {
+      "duration": 2.623965,
+      "bytes_in": 4236.5,
+      "bytes_out": 1089.5,
+      "src_port": 0.0,
+      "dst_port": 0.0,
+      "failed_logins_1m": 0.0,
+      "conn_count_1m": 0.0,
+      "unique_dst_ports_1m": 0.0,
+      "error_rate_1m": 0.0
+    }
+  },
+  "test_transform": {
+    "totals": {
+      "non_numeric": 0,
+      "infinite": 0,
+      "negative_clipped": 0,
+      "out_of_range_clipped": 0,
+      "missing": 0
+    },
+    "by_column": {},
+    "rows_repaired": 0,
+    "rows_unusable": 0,
+    "rows": 32
+  },
+  "input_unchanged": true
+}

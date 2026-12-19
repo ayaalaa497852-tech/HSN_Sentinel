@@ -1,0 +1,40 @@
+{% extends "base.html" %}
+{% set page = "investigations" %}
+{% block title %}Investigation Center{% endblock %}
+{% block heading %}Investigation Center{% endblock %}
+
+{% block content %}
+<div class="row g-3">
+  <div class="col-xl-5">
+    <div class="sn-card flush">
+      <div class="sn-card-h"><span>Investigations <span class="text-muted text-lowercase fw-normal" id="invCount"></span></span>
+        <input id="invSearch" class="form-control form-control-sm no-print" style="width:180px" type="search" placeholder="Search&hellip;" aria-label="Search investigations"></div>
+      <div class="sn-card-b sn-scroll" style="max-height:78vh" id="tblInv"></div>
+    </div>
+  </div>
+  <div class="col-xl-7">
+    <div class="sn-card" id="invDetail">
+      <div class="sn-card-h"><span id="invTitle">Select an investigation</span><span id="invSev"></span></div>
+      <div class="sn-card-b">
+        <div id="invEmpty">Choose an incident on the left to see its evidence.</div>
+        <div id="invBody" class="d-none">
+          <ul class="nav sn-tabs mb-3" role="tablist">
+            <li class="nav-item"><button class="nav-link active" data-bs-toggle="tab" data-bs-target="#invEvidence" type="button" role="tab">Evidence</button></li>
+            <li class="nav-item"><button class="nav-link" data-bs-toggle="tab" data-bs-target="#invOverview" type="button" role="tab">Overview</button></li>
+            <li class="nav-item"><button class="nav-link" data-bs-toggle="tab" data-bs-target="#invEvents" type="button" role="tab">Related events</button></li>
+          </ul>
+          <div class="tab-content">
+            <div class="tab-pane fade show active" id="invEvidence" role="tabpanel"></div>
+            <div class="tab-pane fade" id="invOverview" role="tabpanel"></div>
+            <div class="tab-pane fade" id="invEvents" role="tabpanel"></div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+{% endblock %}
+
+{% block scripts %}
+<script src="{{ url_for('static', filename='js/investigations.js') }}"></script>
+{% endblock %}

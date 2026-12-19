@@ -1,0 +1,48 @@
+{
+  "preprocessing_version": "1.0.0",
+  "fitted_at": "2026-11-22T10:47:14.585472+00:00",
+  "feature_columns": [
+    "duration",
+    "bytes_in",
+    "bytes_out",
+    "src_port",
+    "dst_port",
+    "failed_logins_1m",
+    "conn_count_1m",
+    "unique_dst_ports_1m",
+    "error_rate_1m"
+  ],
+  "output_columns": [
+    "duration",
+    "bytes_in",
+    "bytes_out",
+    "src_port",
+    "dst_port",
+    "failed_logins_1m",
+    "conn_count_1m",
+    "unique_dst_ports_1m",
+    "error_rate_1m"
+  ],
+  "label_classes": [
+    "normal",
+    "dos",
+    "port_scan",
+    "brute_force",
+    "malware",
+    "data_exfiltration",
+    "privilege_escalation",
+    "phishing",
+    "anomaly",
+    "unknown"
+  ],
+  "n_training_rows": 118,
+  "log1p_columns": [
+    "duration",
+    "bytes_in",
+    "bytes_out",
+    "failed_logins_1m",
+    "conn_count_1m",
+    "unique_dst_ports_1m"
+  ],
+  "scaling": "RobustScaler-style: (x - median) / IQR after log1p; IQR==0 -> scale 1.0"
+}

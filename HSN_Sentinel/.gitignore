@@ -1,0 +1,12 @@
+__pycache__/
+*.py[cod]
+.venv/
+.env
+data/*.db
+!data/sentinel_sample.db
+logs/
+reports/
+qa-runtime/
+.pytest_cache/
+data/raw/*.csv
+backup_model/

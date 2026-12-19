@@ -1,0 +1,44 @@
+{% extends "base.html" %}
+{% set page = "live" %}
+{% block title %}Live Monitor{% endblock %}
+{% block body %}
+<main class="sn-content">
+  <div class="center-head"><p class="eyebrow"><i class="pulse"></i> Real time</p><h1>This website, <em>under watch</em></h1>
+    <p>Real requests reaching this server, checked by security rules as they arrive. Visitor addresses are masked.</p></div>
+  <div class="row g-3 mb-3">
+    <div class="col-4"><div class="sn-card sn-kpi"><div class="label">Requests seen</div><div class="value" id="lReq">-</div></div></div>
+    <div class="col-4"><div class="sn-card sn-kpi crit"><div class="label">Suspicious</div><div class="value" id="lBad">-</div></div></div>
+    <div class="col-4"><div class="sn-card sn-kpi"><div class="label">Top threat</div><div class="value small-value" id="lTop">-</div></div></div>
+  </div>
+  <div class="sn-card mb-3"><div class="sn-card-h">Test it: send a harmless fake attack to this site</div>
+    <div class="sn-card-b d-flex flex-wrap gap-2">
+      {% for label, url in [('Look for secrets','/.env'), ('SQL injection','/search?q=1+union+select+password'), ('Path traversal','/files?name=../../etc/passwd'), ('Admin scan','/wp-login.php'), ('Script injection','/search?q=%3Cscript%3E')] %}
+      <button type="button" class="btn-line" data-probe="{{ url }}">{{ label }}</button>{% endfor %}
+    </div></div>
+  <div class="sn-card flush"><div class="sn-card-h">Incoming requests</div><div class="sn-card-b sn-scroll" style="max-height:560px">
+    <table class="table table-hover sn-table"><thead><tr><th>Time</th><th>Visitor</th><th>Request</th><th>Verdict</th></tr></thead><tbody id="rows"></tbody></table></div></div>
+</main>
+{% endblock %}
+{% block libs %}{% endblock %}
+{% block scripts %}
+<script>
+(function () {
+  const $ = (id) => document.getElementById(id);
+  function cell(tr, text, cls) { const td = document.createElement("td"); const s = document.createElement("span"); s.textContent = text; if (cls) s.className = cls; td.appendChild(s); tr.appendChild(td); }
+  async function tick() {
+    try {
+      const d = (await (await fetch("/api/live")).json()).data;
+      $("lReq").textContent = d.requests; $("lBad").textContent = d.threats;
+      const top = Object.entries(d.by_type).sort((a, b) => b[1] - a[1])[0]; $("lTop").textContent = top ? top[0] : "None";
+      $("rows").replaceChildren(...d.events.map((e) => {
+        const tr = document.createElement("tr");
+        cell(tr, new Date(e.time).toLocaleTimeString([], { hour12: false }), "mono"); cell(tr, e.ip, "mono");
+        cell(tr, e.method + " " + e.path, "mono"); cell(tr, e.verdict, "sev sev-" + e.severity); return tr;
+      }));
+    } catch (e) { /* keep the last view */ }
+  }
+  document.querySelectorAll("[data-probe]").forEach((b) => b.addEventListener("click", async () => { await fetch(b.dataset.probe).catch(() => {}); tick(); }));
+  tick(); setInterval(tick, 4000);
+})();
+</script>
+{% endblock %}

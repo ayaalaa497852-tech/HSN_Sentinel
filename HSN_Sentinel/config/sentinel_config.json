@@ -1,0 +1,5 @@
+{
+  "detection": {"confidence_threshold": 0.2},
+  "investigation": {"max_related_events": 40},
+  "risk": {"critical_assets": ["192.168.10.50"]}
+}

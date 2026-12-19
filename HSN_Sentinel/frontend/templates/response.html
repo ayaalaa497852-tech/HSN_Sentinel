@@ -1,0 +1,37 @@
+{% extends "base.html" %}
+{% set page = "response" %}
+{% block title %}Response Center{% endblock %}
+{% block heading %}Response Center{% endblock %}
+
+{% block content %}
+<div class="alert alert-secondary py-2 small" role="note">
+  Sentinel AI only <strong>recommends</strong> actions. Nothing on this page executes, blocks or isolates anything.
+</div>
+
+<div class="row g-3 mb-3">
+  <div class="col-6 col-xl-3"><div class="sn-card sn-kpi"><div class="label">Recommended actions</div><div class="value" id="rcTotal">-</div></div></div>
+  <div class="col-6 col-xl-3"><div class="sn-card sn-kpi crit"><div class="label">Urgent (P1)</div><div class="value" id="rcUrgent">-</div></div></div>
+  <div class="col-6 col-xl-3"><div class="sn-card sn-kpi warn"><div class="label">Awaiting approval</div><div class="value" id="rcPending">-</div></div></div>
+  <div class="col-6 col-xl-3"><div class="sn-card sn-kpi ok"><div class="label">Executed</div><div class="value" id="rcDone">-</div></div></div>
+</div>
+
+<div class="row g-3 mb-3">
+  <div class="col-lg-6"><div class="sn-card h-100"><div class="sn-card-h">Actions by type</div><div class="sn-card-b"><div id="chActType" class="chart"></div></div></div></div>
+  <div class="col-lg-6"><div class="sn-card h-100"><div class="sn-card-h">Actions by status</div><div class="sn-card-b"><div id="chActStatus" class="chart"></div></div></div></div>
+</div>
+
+<div class="sn-card flush">
+  <div class="sn-card-h">
+    <span>Response recommendations <span class="text-muted text-lowercase fw-normal" id="rcCount"></span></span>
+    <div class="d-flex flex-wrap gap-2 no-print">
+      <select id="rcType" class="form-select form-select-sm" style="width:auto" aria-label="Action type"><option value="">All actions</option></select>
+      <select id="rcStatus" class="form-select form-select-sm" style="width:auto" aria-label="Action status"><option value="">All statuses</option></select>
+    </div>
+  </div>
+  <div class="sn-card-b sn-scroll" style="max-height:560px" id="tblActions"></div>
+</div>
+{% endblock %}
+
+{% block scripts %}
+<script src="{{ url_for('static', filename='js/response.js') }}"></script>
+{% endblock %}
